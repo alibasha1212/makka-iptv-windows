@@ -1,0 +1,60 @@
+{
+  "name": "makka-iptv",
+  "version": "1.2.4",
+  "description": "MAKKA IPTV for Windows",
+  "main": "main.js",
+  "author": "Makka",
+  "scripts": {
+    "start": "node copy-libs.js && electron .",
+    "dist": "node copy-libs.js && electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "hls.js": "1.5.17",
+    "mpegts.js": "1.7.3"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.makka.iptv",
+    "productName": "MAKKA IPTV",
+    "directories": {
+      "output": "dist",
+      "buildResources": "."
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "win-shim.js",
+      "hls.min.js",
+      "mpegts.js",
+      "logo.png",
+      "icon.png"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "MAKKA-IPTV-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "MAKKA-IPTV-Setup.exe",
+      "oneClick": true
+    }
+  }
+}
